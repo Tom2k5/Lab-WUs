@@ -1,4 +1,4 @@
-- Tags: #wireshark #smb #NTLM-Authentication
+- Tags: #wireshark #smb #NTLM-Authentication #RPC #Named-Pipes
 ## Scenario
 
 > In September 2020, your SOC detected suspicious activity from a user device, flagged by unusual SMB protocol usage. Initial analysis indicates a possible compromise of a privileged account and remote access tool usage by an attacker.
@@ -104,7 +104,7 @@ So `5c:00:50:00:49:00:50:00:45` effectively spells out `\PIPE` in Unicode. T
 
  **Result:**
 
-[![](https://cyberdefenders.org/media/uploads/2024/10/30/image-20241030162530-2.png)](https://cyberdefenders.org/media/uploads/2024/10/30/image-20241030162530-2.png)
+![|1797x77](https://cyberdefenders.org/media/uploads/2024/10/30/image-20241030162530-2.png)
 
 The screenshot shows packets in Wireshark with the protocol labeled as **ISystemActivator**, containing `RemoteCreateInstance response` messages. This appears to be part of a `DCOM (Distributed Component Object Model)` operation in Windows, where `ISystemActivator` is a specific interface related to DCOM activation.
 
@@ -116,7 +116,7 @@ The screenshot shows packets in Wireshark with the protocol labeled as **ISyste
 
 **The relation of Named Pipe + DCE/RPC:** 
 ```
-TCP/445 → SMB → Named Pipe (\pipe\samr) → DCE/RPC → SAMR service
+TCP/445 → SMB → DCOM -> Named Pipe (\pipe\samr) → DCE/RPC → services
 ```
 
 ## Questions & Answers
@@ -191,7 +191,19 @@ Which username was used to set up these potentially suspicious requests?
 
 Answer: backdoor
 
+```
+ntlmssp.auth.username
+```
+
+![](../../../zimage/Pasted%20image%2020250911082536.png)
+
 Q8: The attacker leveraged a specific executable file to execute processes remotely on the compromised system. Recognizing this file name can assist in pinpointing the tools used in the attack.  
 What is the name of the executable file utilized to execute processes remotely?
+
+```
+smb2.filename contains ".exe"
+```
+
+![](../../../zimage/Pasted%20image%2020250911082737.png)
 
 Answer: PSEXESVC.exe

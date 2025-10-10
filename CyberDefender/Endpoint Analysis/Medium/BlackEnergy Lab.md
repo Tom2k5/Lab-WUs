@@ -10,8 +10,6 @@ Q1: Which volatility profile would be best for this machine?
 
 Answer: `WinXPSP2x86`
 
-![](../../../zimage/Pasted%20image%2020250801162109.png)
-
 Q2: How many processes were running when the image was acquired?
 
 Answer: `19`
@@ -65,7 +63,7 @@ Answer: `msxml3r.dll`
 vol -f .\99-BlackEnergy\temp_extract_dir\CYBERDEF-567078-20230213-171333.raw windows.ldrmodules --pid 880
 ```
 
-This plugin examines the loaded modules (DLLs) within a specific process and categorizes them into three key lists: `InLoad`, `InInit`, and `InMem`. These lists correspond to whether a DLL is visible in the process’s load list, initialization list, or memory mapping. Injected DLLs often bypass normal loading mechanisms, making them invisible in one or more of these categories.
+This plugin examines the loaded modules (DLLs) within a specific process and categorizes them into three key lists: `InLoad`, `InInit`, and `InMem`. These lists correspond to whether a DLL is visible in the process’s load list, initialization list, or memory mapp ing. Injected DLLs often bypass normal loading mechanisms, making them invisible in one or more of these categories.
 
 ![](../../../zimage/Pasted%20image%2020250801170119.png)
 
