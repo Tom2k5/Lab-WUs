@@ -7,7 +7,7 @@
 
 Q1: To effectively trace the attacker's activities within our network, can you identify the IP address of the machine from which the attacker initially gained access?
 
-Go to conservations on Statistics
+- Go to conservations on Statistics
 
 Q2: To fully understand the extent of the breach, can you determine the machine's hostname to which the attacker first pivoted?
 
